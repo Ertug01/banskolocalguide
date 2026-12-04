@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:36:41.329Z",
+  "updatedAt": "2026-12-04T08:37:01.041Z",
   "site": {
     "title": "Bansko Local Guide",
     "subtitle": "Pirin Mountains • Curated Places & Essentials"
@@ -155,7 +155,7 @@
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mini+Market+Langusta+66+Bansko%2C+Bulgaria",
       "phone": "",
       "website": "",
-      "image": "",
+      "image": "assets/uploads/mini-market-langusta-66-mx8qcqni.webp",
       "essential": false,
       "essentialLabel": "",
       "essentialTitle": "",
