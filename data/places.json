@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:32:44.528Z",
+  "updatedAt": "2026-12-04T08:34:27.853Z",
   "site": {
     "title": "Bansko Local Guide",
     "subtitle": "Pirin Mountains • Curated Places & Essentials"
@@ -280,21 +280,6 @@
       "essentialLabel": "",
       "essentialTitle": "",
       "essentialOrder": 0
-    },
-    {
-      "id": "test",
-      "image": "assets/uploads/test-mx8q78q4.webp",
-      "essentialOrder": 0,
-      "name": "Test",
-      "category": "bars",
-      "area": "Ski Area / Uptown",
-      "description": "salla baby",
-      "mapsUrl": "https://maps.app.goo.gl/MmboooXDBDdVNBKy8",
-      "phone": "999999999999",
-      "website": "https://test.com",
-      "essential": false,
-      "essentialLabel": "",
-      "essentialTitle": ""
     },
     {
       "id": "75s-tasty",
