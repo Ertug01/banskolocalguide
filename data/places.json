@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T08:34:27.853Z",
+  "updatedAt": "2026-12-04T08:36:41.329Z",
   "site": {
     "title": "Bansko Local Guide",
     "subtitle": "Pirin Mountains • Curated Places & Essentials"
@@ -125,7 +125,7 @@
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Lubanitza+Bansko%2C+Bulgaria",
       "phone": "",
       "website": "",
-      "image": "",
+      "image": "assets/uploads/lubanitza-mx8qcbfw.webp",
       "essential": false,
       "essentialLabel": "",
       "essentialTitle": "",
