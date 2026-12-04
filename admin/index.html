@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF6F0">
+  <title>Admin CMS — Bansko Local Guide</title>
+  <link rel="icon" type="image/png" href="../assets/zarika-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+  <div class="ambient" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section class="login-view" id="login-view" hidden>
+    <form class="login-card" id="login-form" autocomplete="on" novalidate>
+      <img src="../assets/zarika-logo.png" alt="Zarika Association" class="login-logo" width="72" height="72">
+      <h1>Guide Admin</h1>
+      <p class="muted">Bansko Local Guide • Content Manager</p>
+      <label class="field">
+        <span>Username</span>
+        <input type="text" name="username" id="login-user" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" id="login-pass" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden>Incorrect username or password.</p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      <a href="../" class="back-link">← Back to the guide</a>
+    </form>
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <div class="admin-app" id="admin-app" hidden>
+    <header class="site-header admin-header">
+      <div class="container header-inner">
+        <a class="brand" href="./">
+          <img class="brand-logo" src="../assets/zarika-logo.png" alt="" width="42" height="42">
+          <div class="brand-text">
+            <h1 class="brand-title">Guide CMS</h1>
+            <p class="brand-sub">Bansko Local Guide</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button type="button" class="status-chip" id="status-chip" title="GitHub Sync Settings">
+            <i class="dot"></i><span id="status-text">Local Preview Mode</span>
+          </button>
+          <a class="icon-btn" href="../" target="_blank" rel="noopener" title="View live site" aria-label="View live site">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+          <button type="button" class="icon-btn" id="settings-btn" title="GitHub Sync Settings" aria-label="GitHub Sync Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="draft-banner" id="draft-banner" hidden>
+        <span>📝 You have an unpublished draft from <strong id="draft-time"></strong>.</span>
+        <div>
+          <button type="button" class="btn btn-sm btn-primary" id="draft-restore">Restore draft</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="draft-discard">Discard</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" class="tab is-active" data-tab="places" aria-selected="true">📍 Places <span class="tab-count" id="tab-count-places">0</span></button>
+        <button type="button" role="tab" class="tab" data-tab="essentials" aria-selected="false">⚡ Essentials <span class="tab-count" id="tab-count-essentials">0</span></button>
+        <button type="button" role="tab" class="tab" data-tab="categories" aria-selected="false">🗂️ Categories <span class="tab-count" id="tab-count-categories">0</span></button>
+        <button type="button" role="tab" class="tab" data-tab="backup" aria-selected="false">💾 Backup</button>
+      </nav>
+
+      <!-- Places -->
+      <section class="panel" id="panel-places" role="tabpanel">
+        <div class="panel-toolbar">
+          <div class="search" id="admin-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="admin-search" class="sr-only">Search places</label>
+            <input type="search" id="admin-search" placeholder="Search by name, area, description…" autocomplete="off">
+            <button type="button" class="search-clear" id="admin-search-clear" aria-label="Clear search">×</button>
+          </div>
+          <select id="admin-cat-filter" class="select" aria-label="Filter by category"></select>
+          <button type="button" class="btn btn-accent" id="add-place-btn">＋ Add place</button>
+        </div>
+        <p class="panel-meta" id="places-meta"></p>
+        <ul class="item-list" id="places-list"></ul>
+      </section>
+
+      <!-- Essentials -->
+      <section class="panel" id="panel-essentials" role="tabpanel" hidden>
+        <div class="panel-intro">
+          <h2>Daily Essentials</h2>
+          <p class="muted">The first <strong>4 pinned places</strong> appear as quick-action cards at the top of the homepage. Places with a phone number get <em>Call</em> + <em>Copy</em> buttons, others get <em>Google Maps ↗</em>.</p>
+        </div>
+        <ul class="item-list" id="essentials-list"></ul>
+        <div class="inline-add">
+          <select id="pin-select" class="select" aria-label="Choose a place to pin"></select>
+          <button type="button" class="btn btn-primary" id="pin-btn">Pin to Essentials</button>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="panel" id="panel-categories" role="tabpanel" hidden>
+        <div class="panel-intro">
+          <h2>Categories</h2>
+          <p class="muted">Rename, re-order, change icon / placeholder colour, or add an optional note shown when the category is selected.</p>
+        </div>
+        <ul class="item-list" id="categories-list"></ul>
+        <form class="inline-add" id="add-cat-form">
+          <input type="text" class="input icon-input" id="new-cat-icon" placeholder="🏷️" maxlength="4" aria-label="Icon">
+          <input type="text" class="input" id="new-cat-name" placeholder="New category name" required aria-label="New category name">
+          <button type="submit" class="btn btn-primary">＋ Add category</button>
+        </form>
+      </section>
+
+      <!-- Backup -->
+      <section class="panel" id="panel-backup" role="tabpanel" hidden>
+        <div class="panel-intro">
+          <h2>Backup &amp; Restore</h2>
+          <p class="muted">Safety net: download a copy of <code>places.json</code> anytime, or import one to replace the current content (then Publish Live).</p>
+        </div>
+        <div class="backup-grid">
+          <div class="backup-card">
+            <div class="backup-icon">⬇️</div>
+            <h3>Download backup</h3>
+            <p class="muted">Saves the current (including unpublished) content as a JSON file.</p>
+            <button type="button" class="btn btn-primary" id="download-btn">Download places.json Backup</button>
+          </div>
+          <div class="backup-card">
+            <div class="backup-icon">⬆️</div>
+            <h3>Import JSON</h3>
+            <p class="muted">Replace all content with a previously downloaded backup file.</p>
+            <label class="btn btn-soft">Import JSON<input type="file" id="import-input" accept="application/json,.json" hidden></label>
+          </div>
+          <div class="backup-card">
+            <div class="backup-icon">↩️</div>
+            <h3>Discard changes</h3>
+            <p class="muted">Throw away unpublished edits and reload the published version.</p>
+            <button type="button" class="btn btn-ghost" id="discard-btn">Reload published data</button>
+          </div>
+        </div>
+        <div class="site-texts">
+          <h3>Site header texts</h3>
+          <label class="field"><span>Title</span><input type="text" class="input" id="site-title-input"></label>
+          <label class="field"><span>Subtitle</span><input type="text" class="input" id="site-subtitle-input"></label>
+        </div>
+      </section>
+    </div>
+
+    <!-- Publish bar -->
+    <div class="publish-bar" id="publish-bar">
+      <div class="container publish-inner">
+        <div class="publish-status">
+          <i class="dot" id="publish-dot"></i>
+          <div>
+            <strong id="publish-title">All changes published</strong>
+            <span class="muted" id="publish-sub">Content is in sync.</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary publish-btn" id="publish-btn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="label">🚀 Publish Live</span>
+        </button>
+      </div>
+      <div class="progress" id="publish-progress"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ===================== PLACE DRAWER ===================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <form id="place-form" novalidate>
+      <header class="drawer-head">
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Close">✕</button>
+        <h2 id="drawer-title">Edit place</h2>
+        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+      </header>
+
+      <div class="drawer-body">
+        <!-- Photo -->
+        <div class="photo-manager">
+          <div class="photo-preview" id="photo-preview"></div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload photo">
+            <strong>Drop a photo here</strong> or tap to choose
+            <small>Auto-compressed to max 1200px • WebP/JPEG</small>
+          </div>
+          <div class="photo-actions">
+            <label class="btn btn-soft btn-sm">📁 Choose file<input type="file" id="photo-file" accept="image/*" hidden></label>
+            <label class="btn btn-soft btn-sm">📷 Camera<input type="file" id="photo-camera" accept="image/*" capture="environment" hidden></label>
+            <button type="button" class="btn btn-soft btn-sm" id="photo-url-toggle">🔗 Image URL</button>
+            <button type="button" class="btn btn-ghost btn-sm danger-text" id="photo-remove">Remove photo</button>
+          </div>
+          <div class="url-row" id="photo-url-row" hidden>
+            <input type="url" class="input" id="photo-url" placeholder="https://example.com/photo.jpg">
+            <button type="button" class="btn btn-primary btn-sm" id="photo-url-apply">Use URL</button>
+          </div>
+          <p class="photo-info muted" id="photo-info"></p>
+        </div>
+
+        <label class="field">
+          <span>Name <b class="req">*</b></span>
+          <input type="text" class="input" name="name" id="f-name" required maxlength="120">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <select class="select" name="category" id="f-category"></select>
+          </label>
+          <label class="field">
+            <span>Area / Sub-tag <small>(optional)</small></span>
+            <input type="text" class="input" name="area" id="f-area" list="area-list" placeholder="e.g. Old Bansko / Downtown">
+            <datalist id="area-list"></datalist>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea class="input" name="description" id="f-description" rows="4" maxlength="600"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Google Maps URL</span>
+          <div class="input-group">
+            <input type="url" class="input" name="mapsUrl" id="f-maps" placeholder="https://maps.app.goo.gl/… or google.com/maps/…">
+            <button type="button" class="btn btn-soft btn-sm" id="maps-test">Test Link ↗</button>
+          </div>
+          <button type="button" class="link-btn" id="maps-generate">Generate a search link from the name</button>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Phone <small>(optional)</small></span>
+            <input type="tel" class="input" name="phone" id="f-phone" placeholder="+359 …" inputmode="tel">
+          </label>
+          <label class="field">
+            <span>Website <small>(optional)</small></span>
+            <input type="url" class="input" name="website" id="f-website" placeholder="https://…">
+          </label>
+        </div>
+
+        <div class="toggle-card">
+          <label class="switch">
+            <input type="checkbox" id="f-essential">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-label">
+              <strong>Pin to Daily Essentials</strong>
+              <small class="muted">Show as a quick-action card at the top of the homepage.</small>
+            </span>
+          </label>
+          <div class="field-row essential-fields" id="essential-fields" hidden>
+            <label class="field">
+              <span>Card label</span>
+              <input type="text" class="input" id="f-ess-label" placeholder="e.g. Closest ATM">
+            </label>
+            <label class="field">
+              <span>Card title</span>
+              <input type="text" class="input" id="f-ess-title" placeholder="Defaults to the place name">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <footer class="drawer-foot">
+        <button type="button" class="btn btn-ghost danger-text" id="delete-place-btn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-soft" data-close-drawer>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save place</button>
+      </footer>
+    </form>
+  </aside>
+
+  <!-- ===================== SETTINGS MODAL ===================== -->
+  <div class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <form class="modal-card" id="settings-form" novalidate>
+      <header class="modal-head">
+        <h2 id="settings-title">GitHub Sync Settings</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="muted small">Publishing commits <code>data/places.json</code> and photos in <code>assets/uploads/</code> directly to your repository. Your token is stored <strong>only in this browser</strong> (localStorage) — never in the repo.</p>
+        <div class="field-row three">
+          <label class="field"><span>Owner</span><input type="text" class="input" id="s-owner" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Repository</span><input type="text" class="input" id="s-repo" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Branch</span><input type="text" class="input" id="s-branch" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <label class="field">
+          <span>Fine-grained Personal Access Token</span>
+          <div class="input-group">
+            <input type="password" class="input mono" id="s-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn btn-soft btn-sm" id="s-token-show">Show</button>
+          </div>
+          <a class="link-btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token on GitHub ↗</a>
+          <small class="muted">Repository access: <em>Only select repositories → banskolocalguide</em>. Permissions: <em>Contents → Read and write</em>.</small>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="s-auto">
+          <span>Auto-publish every time I save a place</span>
+        </label>
+        <div class="conn-result" id="conn-result" hidden></div>
+      </div>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-ghost danger-text" id="s-forget">Forget token</button>
+        <span class="spacer"></span>
+        <button type="submit" class="btn btn-primary" id="s-save">Test &amp; Save</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- ===================== CONFIRM DIALOG ===================== -->
+  <div class="modal" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <form class="modal-card modal-sm" id="confirm-form">
+      <div class="modal-body">
+        <h2 id="confirm-title">Are you sure?</h2>
+        <div id="confirm-body" class="muted"></div>
+      </div>
+      <footer class="modal-foot">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-soft" id="confirm-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="confirm-ok">Confirm</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="toast-stack admin-toasts" id="toast-stack" aria-live="polite"></div>
+
+  <script src="../js/github-sync.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>
